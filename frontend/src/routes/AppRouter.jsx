@@ -4,6 +4,7 @@ import LandingPage from "../pages/LandingPage";
 import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
 import DashboardPage from "../pages/DashboardPage";
+import ComponentPlayground from "../pages/ComponentPlayground";
 
 function AppRouter() {
   return (
@@ -13,6 +14,10 @@ function AppRouter() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
+        <Route
+    path="/playground"
+    element={<ComponentPlayground />}
+/>
       </Routes>
     </BrowserRouter>
   );
