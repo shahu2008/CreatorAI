@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import LandingPage from "../pages/LandingPage";
-import LoginPage from "../pages/LoginPage";
-import RegisterPage from "../pages/RegisterPage";
-import DashboardPage from "../pages/DashboardPage";
-import ComponentPlayground from "../pages/ComponentPlayground";
+import LandingPage from "../../pages/LandingPage";
+import LoginPage from "../../pages/LoginPage";
+import RegisterPage from "../../pages/RegisterPage";
+import DashboardPage from "../../pages/DashboardPage";
+import ComponentPlayground from "../../pages/ComponentPlayground";
 
 function AppRouter() {
   return (
