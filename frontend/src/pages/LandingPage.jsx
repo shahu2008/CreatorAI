@@ -5,11 +5,20 @@ import PricingSection from "../components/marketing/PricingSection";
 
 function LandingPage() {
   return (
-    <div className="bg-[#06030D] text-white">
+    <div className="min-h-screen bg-[#06030D] text-white overflow-x-hidden">
       <HeroSection />
-<FeaturesSection />
-<AIToolsSection />
-<PricingSection />
+
+      <section id="features">
+        <FeaturesSection />
+      </section>
+
+      <section id="tools">
+        <AIToolsSection />
+      </section>
+
+      <section id="pricing">
+        <PricingSection />
+      </section>
     </div>
   );
 }

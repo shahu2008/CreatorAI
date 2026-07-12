@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 function ToolPreviewCard({
   icon: Icon,
@@ -7,10 +8,40 @@ function ToolPreviewCard({
   preview,
   reverse = false,
 }) {
+  const navigate = useNavigate();
+
+  function openTool() {
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/login");
+      return;
+    }
+
+    switch (title) {
+      case "AI Chat":
+        navigate("/dashboard/chat");
+        break;
+
+      case "Blog Writer":
+        navigate("/dashboard/blog");
+        break;
+
+      case "Email Writer":
+        navigate("/dashboard/email");
+        break;
+
+      default:
+        navigate("/dashboard");
+    }
+  }
+
   return (
     <div
       className={`grid items-center gap-16 py-20 ${
-        reverse ? "lg:grid-cols-[1.1fr_0.9fr]" : "lg:grid-cols-[0.9fr_1.1fr]"
+        reverse
+          ? "lg:grid-cols-[1.1fr_0.9fr]"
+          : "lg:grid-cols-[0.9fr_1.1fr]"
       }`}
     >
       <div className={reverse ? "lg:order-2" : ""}>
@@ -27,7 +58,10 @@ function ToolPreviewCard({
           {description}
         </p>
 
-        <button className="flex items-center gap-2 text-pink-300 transition hover:gap-3">
+        <button
+          onClick={openTool}
+          className="flex items-center gap-2 text-pink-300 transition hover:gap-3"
+        >
           Explore Tool
           <ArrowRight size={18} />
         </button>
