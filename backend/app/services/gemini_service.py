@@ -11,32 +11,19 @@ class GeminiService:
         self.model = genai.GenerativeModel("gemini-flash-latest")
 
     def generate(self, prompt: str) -> str:
-        response = self.model.generate_content(prompt)
+        try:
+            response = self.model.generate_content(prompt)
 
-        if hasattr(response, "text") and response.text:
-            return response.text
+            if hasattr(response, "text") and response.text:
+                return response.text
 
-        return "No response generated."
+            return "No response generated."
 
-    def generate_blog(self, topic: str):
+        except Exception as e:
+            raise Exception(f"Gemini Error: {str(e)}")
 
-        prompt = f"""
-You are an expert blog writer.
+    def generate_from_template(self, template: str, **kwargs):
 
-Write a professional SEO-friendly blog.
+        prompt = template.format(**kwargs)
 
-Topic:
-{topic}
-
-Requirements:
-- Attractive title
-- Introduction
-- Headings
-- Bullet points where needed
-- Conclusion
-- Around 700 words
-"""
-
-        response = self.model.generate_content(prompt)
-
-        return response.text
+        return self.generate(prompt)

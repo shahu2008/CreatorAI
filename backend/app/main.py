@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.auth import router as auth_router
 from app.api.ai import router as ai_router
+from app.api.history import router as history_router
 app = FastAPI(
     title="CreatorAI API",
     version="1.0.0",
@@ -11,6 +12,7 @@ app = FastAPI(
 )
 app.include_router(auth_router)
 app.include_router(ai_router)
+app.include_router(history_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
